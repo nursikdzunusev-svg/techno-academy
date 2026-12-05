@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#081811">
+  <title>ТехноАкадемия — мастерская мехатроники</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="loginScreen" class="login-screen">
+    <div class="login-card">
+      <div class="logo-mark">Т<span>+</span></div>
+      <p class="overline">ОБРАЗОВАТЕЛЬНАЯ ПЛАТФОРМА</p>
+      <h1>ТехноАкадемия</h1>
+      <p class="muted">Изучай технологии. Создавай собственные проекты.</p>
+      
+      <!-- Вкладки Вход / Регистрация -->
+      <div class="auth-tabs" style="display: flex; gap: 10px; margin-top: 20px; margin-bottom: 15px;">
+        <button class="btn btn-primary" type="button" id="tabLogin" style="flex: 1; padding: 10px;">Вход</button>
+        <button class="btn" type="button" id="tabRegister" style="flex: 1; padding: 10px; background: #e4eae5; color: #17251f;">Регистрация</button>
+      </div>
+
+      <form id="loginForm">
+        <label for="login">Логин (без пробелов)</label>
+        <input id="login" autocomplete="username" placeholder="Например, ivanov" required>
+        <label for="password">Пароль</label>
+        <input id="password" type="password" autocomplete="current-password" placeholder="Минимум 6 символов" required>
+        <p id="loginError" class="error hidden"></p>
+        <button class="btn btn-primary full" type="submit" id="submitBtn">Войти в кабинет <span>→</span></button>
+      </form>
+      
+      <div class="demo-hint" id="demoHint">
+        <b>Для теста:</b><br>Логин: <code>student</code> · Пароль: <code>tech123</code>
+      </div>
+    </div>
+  </div>
+
+  <div id="app" class="app hidden">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#home" aria-label="ТехноАкадемия"><span class="brand-icon">Т<span>+</span></span><span>Техно<span class="brand-light">Академия</span></span></a>
+      <div class="side-label">ОБУЧЕНИЕ</div>
+      <nav class="nav">
+        <button class="nav-link active" data-page="home"><span class="nav-icon">⌂</span>Главная</button>
+        <button class="nav-link" data-page="library"><span class="nav-icon">▤</span>Библиотека</button>
+        <button class="nav-link" data-page="tracks"><span class="nav-icon">▦</span>Направления</button>
+        <button class="nav-link" data-page="projects"><span class="nav-icon">◇</span>Мои проекты</button>
+        <button class="nav-link" data-page="quiz"><span class="nav-icon">✓</span>Проверка знаний</button>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Открыть меню">☰</button>
+        <div class="breadcrumb">ТехноАкадемия <span>/</span> <b id="crumb">Главная</b></div>
+        
+        <div class="profile">
+          <div class="avatar" id="avatarLetter">У</div>
+          <div><b id="profileName">Ученик</b><small>Участник мастерской</small></div>
+          <button class="top-logout" id="logoutBtn" title="Выйти из аккаунта">Выйти ↪</button>
+        </div>
+      </header>
+
+      <section class="page active" id="page-home">
+        <div class="welcome-banner">
+          <div class="banner-copy"><p class="overline">ТВОЯ ЦИФРОВАЯ МАСТЕРСКАЯ</p><h1>Создавай. Изучай.<br><span>Изобретай.</span></h1><p>Осваивай мехатронику шаг за шагом — от первых электрических цепей до собственных умных устройств.</p><button class="btn btn-light" data-goto="library">Открыть библиотеку <span>→</span></button></div>
+          <div class="banner-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="chip"><span>TECH</span><b>⚙</b><small>LAB / 01</small></div><i class="spark s1">✦</i><i class="spark s2">✧</i></div>
+        </div>
+
+        <div class="section-head"><div><p class="overline">ТВОЙ ПРОГРЕСС</p><h2>Продолжай обучение</h2></div><span class="subtle">Прогресс сохраняется в облаке</span></div>
+        <div class="stats-row">
+          <article class="stat"><span class="stat-icon orange">▤</span><div><strong id="readCount">0</strong><small>материалов прочитано</small></div></article>
+          <article class="stat"><span class="stat-icon blue">▦</span><div><strong>7</strong><small>учебных направлений</small></div></article>
+          <article class="stat"><span class="stat-icon purple">✦</span><div><strong id="projectCount">0</strong><small>проектов выбрано</small></div></article>
+        </div>
+
+        <div class="section-head"><div><p class="overline">ВЫБЕРИ СВОЙ ПУТЬ</p><h2>Учебные направления</h2></div><button class="text-btn" data-goto="tracks">Все направления →</button></div>
+        <div class="track-grid compact" id="homeTracks"></div>
+
+        <div class="section-head"><div><p class="overline">НАЧНИ С ЭТОГО</p><h2>Популярные материалы</h2></div><button class="text-btn" data-goto="library">Вся библиотека →</button></div>
+        <div class="article-grid" id="featuredArticles"></div>
+      </section>
+
+      <section class="page" id="page-library">
+        <div class="page-intro"><p class="overline">ЗНАНИЯ ПОД РУКОЙ</p><h1>Учебная библиотека</h1><p>Понятные объяснения, основы компонентов и практические советы для начинающих.</p></div>
+        <div class="library-tools"><div class="search-wrap"><span>⌕</span><input id="searchInput" placeholder="Найти тему, плату или модуль..."></div><select id="categoryFilter" aria-label="Фильтр по разделу"><option value="all">Все разделы</option></select><select id="difficultyFilter" aria-label="Фильтр по уровню"><option value="all">Любой уровень</option><option value="1">Ученик · 1/5</option><option value="3">Любитель · 3/5</option><option value="5">Инженер · 5/5</option></select></div>
+        <div class="category-chips" id="categoryChips"></div>
+        <div class="article-grid" id="articleGrid"></div>
+        <p id="emptySearch" class="empty hidden">По этому запросу ничего не найдено. Попробуй изменить поиск.</p>
+      </section>
+
+      <section class="page" id="page-schemes">
+        <div class="page-intro"><p class="overline">ЧИТАЙ СХЕМЫ КАК ИНЖЕНЕР</p><h1>Электрические схемы</h1><p>Условные обозначения, принципиальные и монтажные схемы, чтение цепей и типовые узлы мехатроники.</p></div>
+        <div class="category-chips" id="schemeChips"></div>
+        <div class="article-grid" id="schemeGrid"></div>
+      </section>
+
+      <section class="page" id="page-tracks">
+        <div class="page-intro"><p class="overline">ОТ ОСНОВ К ПРАКТИКЕ</p><h1>Учебные направления</h1><p>Выбери область, которая тебе интересна. В каждом разделе собраны теория, инструменты и идеи для практики.</p></div>
+        <div class="track-grid" id="allTracks"></div>
+      </section>
+
+      <section class="page" id="page-projects">
+        <div class="page-intro"><p class="overline">ИДЕИ ДЛЯ ПРАКТИКИ</p><h1>Мои проекты</h1><p>Сохраняй интересные идеи и используй библиотеку, чтобы подготовиться к их реализации.</p></div>
+        <div class="project-layout"><div class="project-form card"><h2>Добавить идею</h2><label for="projectName">Название проекта</label><input id="projectName" placeholder="Например, умная теплица"><label for="projectDesc">Краткое описание</label><textarea id="projectDesc" rows="3" placeholder="Что будет делать твой проект?"></textarea><button class="btn btn-primary full" id="addProject">Добавить проект +</button></div><div><div class="section-head no-top"><h2>Мой список</h2><span class="subtle">Идеи сохраняются в облаке</span></div><div id="projectList" class="project-list"></div></div></div>
+      </section>
+
+      <section class="page" id="page-quiz">
+        <div class="page-intro"><p class="overline">ПОВТОРЕНИЕ И ПРАКТИКА</p><h1>Проверка знаний</h1><p>Ответь на вопросы по базовым темам электроники и мехатроники.</p></div>
+        <div class="quiz-card card" id="quizContent"></div>
+      </section>
+
+      <section class="page" id="page-article">
+        <a class="back-btn" id="backToLibrary" href="#library">
+          <span class="back-icon">←</span> Вернуться назад
+        </a>
+        <article class="article-reader" id="articleReader"></article>
+      </section>
+      
+      <footer class="footer">ТехноАкадемия <span>•</span> Учебная платформа по мехатронике</footer>
+    </main>
+  </div>
+  <script type="module" src="script.js"></script>
+</body>
+</html>
