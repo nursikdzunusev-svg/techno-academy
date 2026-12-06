@@ -18,7 +18,7 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const appCheck = initializeAppCheck(app, {
-  provider: new ReCaptchaEnterpriseProvider('6LFbxEAuAAAAAPC-jxYH8svzHA5Yx_G1XvxHlmGa'),
+provider: new ReCaptchaEnterpriseProvider('6LFbxEAuAAAAAIIR2LGZ8hBIJzMi_tNJ4CGSds9W'),
   isTokenAutoRefreshEnabled: true
 });
 const auth = getAuth(app);
