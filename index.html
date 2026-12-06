@@ -49,6 +49,8 @@
         <button class="nav-link" data-page="tracks"><span class="nav-icon">▦</span>Направления</button>
         <button class="nav-link" data-page="projects"><span class="nav-icon">◇</span>Мои проекты</button>
         <button class="nav-link" data-page="quiz"><span class="nav-icon">✓</span>Проверка знаний</button>
+        <!-- Кнопка для учителя (скрыта по умолчанию) -->
+        <button class="nav-link hidden" data-page="teacher" id="teacherNavBtn"><span class="nav-icon">🎓</span>Успеваемость</button>
       </nav>
     </aside>
 
@@ -111,6 +113,31 @@
       <section class="page" id="page-quiz">
         <div class="page-intro"><p class="overline">ПОВТОРЕНИЕ И ПРАКТИКА</p><h1>Проверка знаний</h1><p>Ответь на вопросы по базовым темам электроники и мехатроники.</p></div>
         <div class="quiz-card card" id="quizContent"></div>
+      </section>
+
+      <!-- СТРАНИЦА ДЛЯ УЧИТЕЛЯ -->
+      <section class="page" id="page-teacher">
+        <div class="page-intro">
+          <p class="overline">ПАНЕЛЬ УПРАВЛЕНИЯ</p>
+          <h1>Мониторинг учеников</h1>
+          <p>Здесь отображается прогресс всех зарегистрированных учеников в реальном времени.</p>
+        </div>
+        
+        <div class="card" style="padding: 20px; overflow-x: auto;">
+          <table class="teacher-table" style="width: 100%; border-collapse: collapse; text-align: left;">
+            <thead>
+              <tr style="border-bottom: 2px solid var(--line);">
+                <th style="padding: 12px;">Ученик (логин)</th>
+                <th style="padding: 12px;">Прочитано статей</th>
+                <th style="padding: 12px;">Добавлено проектов</th>
+                <th style="padding: 12px;">Список проектов</th>
+              </tr>
+            </thead>
+            <tbody id="teacherDataBody">
+              <tr><td colspan="4" style="padding: 15px;">Загрузка данных...</td></tr>
+            </tbody>
+          </table>
+        </div>
       </section>
 
       <section class="page" id="page-article">
