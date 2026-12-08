@@ -1,6 +1,6 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut, updatePassword, EmailAuthProvider, reauthenticateWithCredential } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
-import { getFirestore, doc, getDoc, setDoc, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+import { getFirestore, doc, getDoc, setDoc, collection, getDocs, query, orderBy, limit } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
 // ТВОИ КЛЮЧИ FIREBASE (ВСТАВЬ СВОИ, ЕСЛИ ОНИ ОТЛИЧАЮТСЯ)
 const firebaseConfig = {
@@ -1228,17 +1228,27 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  async function loadTeacherData() {
+  async function loadTeacherData(showAll = false) {
     const tbody = document.getElementById("teacherDataBody");
     if(!tbody) return;
+    const showAllWrap = document.getElementById("teacherShowAllWrap");
+    if (showAllWrap) showAllWrap.classList.add("hidden");
     tbody.innerHTML = "<tr><td colspan='4' style='padding: 15px;'>Загрузка...</td></tr>";
+
+    const isStaffViewer = currentRole === "teacher" || currentRole === "admin" || String(currentRole).startsWith("teacher_");
+    const fetchAll = showAll || isStaffViewer;
     
     try {
-      const querySnapshot = await getDocs(collection(db, "users"));
+      const usersRef = collection(db, "users");
+      const usersQuery = fetchAll
+        ? query(usersRef, orderBy("lastSeen", "desc"))
+        : query(usersRef, orderBy("lastSeen", "desc"), limit(15));
+      const querySnapshot = await getDocs(usersQuery);
       let html = ""; let count = 0;
-      querySnapshot.forEach((doc) => {
-        const u = doc.data();
-        if (u.role === 'teacher' || u.role === 'teacher_2' || u.role === 'admin') return; 
+      querySnapshot.forEach((userDoc) => {
+        const u = userDoc.data();
+        const role = String(u.role || "student");
+        if (role === "teacher" || role === "admin" || role.startsWith("teacher_")) return;
         const readIds = u.read || [];
         const readCount = readIds.length;
         const readTitles = readIds
@@ -1248,7 +1258,7 @@ document.addEventListener('DOMContentLoaded', () => {
           })
           .join(", ") || "—";
         html += `<tr style="border-bottom: 1px solid var(--line);">
-            <td style="padding: 12px;"><b>${u.login || doc.id.substring(0,6)}</b></td>
+            <td style="padding: 12px;"><b>${u.login || userDoc.id.substring(0,6)}</b></td>
             <td style="padding: 12px; font-size: 12px; color: var(--muted);">${formatLastSeen(u.lastSeen)}</td>
             <td style="padding: 12px; color: #28704f; font-weight: 700;">${readCount} / ${articles.length}</td>
             <td style="padding: 12px; font-size: 12px; color: var(--muted); max-width: 320px; line-height: 1.6;">${readTitles}</td>
@@ -1256,8 +1266,12 @@ document.addEventListener('DOMContentLoaded', () => {
         count++;
       });
       tbody.innerHTML = count === 0 ? "<tr><td colspan='4' style='padding: 15px;'>Нет учеников.</td></tr>" : html;
+      if (showAllWrap && !fetchAll && querySnapshot.size >= 15) {
+        showAllWrap.classList.remove("hidden");
+      }
     } catch(e) {
       tbody.innerHTML = "<tr><td colspan='4' style='color:red; padding:15px;'>Ошибка.</td></tr>";
+      if (showAllWrap) showAllWrap.classList.add("hidden");
     }
   }
 
@@ -1413,4 +1427,5 @@ document.addEventListener('DOMContentLoaded', () => {
   $('#difficultyFilter').addEventListener('change', renderArticles);
   $('#exportCsvBtn').addEventListener('click', exportToCSV);
   $('#assignHwBtn').addEventListener('click', assignHomework);
+  $('#showAllStudentsBtn').addEventListener('click', () => loadTeacherData(true));
 });

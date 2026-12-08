@@ -36,19 +36,38 @@
 
   <div id="app" class="app hidden">
     <aside class="sidebar" id="sidebar">
-      <a class="brand" href="#home" aria-label="ТехноАкадемия"><span class="brand-icon">Т<span>+</span></span><span>Техно<span class="brand-light">Академия</span></span></a>
-      <div class="side-label">ОБУЧЕНИЕ</div>
+      <a class="brand" href="#home" aria-label="ТехноАкадемия">
+        <span class="brand-icon">Т<span>+</span></span>
+        <span>Техно<span class="brand-light">Академия</span></span>
+      </a>
+
+      <div class="sidebar-scroll">
+        <div class="side-label">МОЙ КАБИНЕТ</div>
       <nav class="nav">
         <button class="nav-link active" data-page="home"><span class="nav-icon">⌂</span>Главная</button>
-        <button class="nav-link" data-page="profile"><span class="nav-icon">◉</span>Личный кабинет</button>
+        <button class="nav-link" data-page="profile"><span class="nav-icon">👤</span>Личный кабинет</button>
+      </nav>
+
+      <div class="side-label" style="margin-top: 20px;">ОБУЧЕНИЕ</div>
+      <nav class="nav">
         <button class="nav-link" data-page="library"><span class="nav-icon">▤</span>Библиотека</button>
         <button class="nav-link" data-page="tracks"><span class="nav-icon">▦</span>Направления</button>
-        <button class="nav-link" data-page="projects"><span class="nav-icon">◇</span>Мои проекты</button>
         <button class="nav-link" data-page="quiz"><span class="nav-icon">✓</span>Проверка знаний</button>
+      </nav>
+
+      <div class="side-label" style="margin-top: 20px;">ПРАКТИКА</div>
+      <nav class="nav">
+        <button class="nav-link" data-page="projects"><span class="nav-icon">◇</span>Мои проекты</button>
+      </nav>
+
+      <nav class="nav" style="margin-top: 20px;">
         <button class="nav-link hidden" data-page="teacher" id="teacherNavBtn"><span class="nav-icon">🎓</span>Успеваемость</button>
       </nav>
-      <!-- Кнопка выхода для мобильной версии -->
-      <button class="nav-link logout-btn" id="logoutBtnSidebar"><span class="nav-icon">↪</span>Выйти из аккаунта</button>
+      </div>
+
+      <button class="nav-link logout-btn" id="logoutBtnSidebar">
+        <span class="nav-icon">↪</span>Выйти из аккаунта
+      </button>
     </aside>
 
     <main class="main">
@@ -236,6 +255,9 @@
               <tr><td colspan="4" style="padding: 15px;">Загрузка данных...</td></tr>
             </tbody>
           </table>
+          <div id="teacherShowAllWrap" class="teacher-show-all hidden">
+            <button class="btn btn-primary" type="button" id="showAllStudentsBtn">Показать всех учеников</button>
+          </div>
         </div>
       </section>
 
