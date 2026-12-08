@@ -161,3 +161,30 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,Arial,sa
 
 @media(max-width:1100px){.recommendation-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:760px){.recommendation-grid{grid-template-columns:1fr}}
+
+/* --- МИНИ-ТЕСТ В СТАТЬЕ --- */
+.article-quiz{margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}
+.article-quiz-title{font-size:19px;margin:0 0 10px}
+.article-quiz-q{font-size:13px;font-weight:700;line-height:1.7;margin:0 0 12px}
+.article-quiz .quiz-option{border:1px solid transparent;margin-bottom:4px}
+.article-quiz .quiz-option:hover{background:var(--bg);border-color:var(--line)}
+.article-quiz .quiz-option.correct{background:#eef8f1;border-color:#bfe0c8}
+.article-quiz .quiz-option.wrong{background:#fff2f1;border-color:#e7b6ae}
+[data-theme="dark"] .article-quiz .quiz-option.correct{background:#173a2a;border-color:#2f6b4f}
+[data-theme="dark"] .article-quiz .quiz-option.wrong{background:#3a1f1d;border-color:#6b3b35}
+.article-quiz #articleQuizCheck{margin-top:14px}
+.article-quiz-result{margin-top:14px;padding:12px 15px;border-radius:10px;font-size:12px;font-weight:800;border:1px solid transparent}
+.article-quiz-result.correct{background:#eef8f1;color:#28704f;border-color:#bfe0c8}
+.article-quiz-result.wrong{background:#fff2f1;color:#b64036;border-color:#e7b6ae}
+[data-theme="dark"] .article-quiz-result.correct{background:#173a2a;color:#9fd0b4;border-color:#2f6b4f}
+[data-theme="dark"] .article-quiz-result.wrong{background:#3a1f1d;color:#f0b8b0;border-color:#6b3b35}
+/* --- ДОМАШНЕЕ ЗАДАНИЕ --- */
+.hw-banner{background:linear-gradient(105deg,#fff4c7,#ffd67a);border:1px solid #e9b949;border-left:6px solid #e28a12;color:#6b4300;padding:16px 20px;border-radius:14px;font-size:14px;font-weight:800;line-height:1.6;box-shadow:0 8px 22px #e2a51b26;margin-bottom:18px}
+.hw-banner.overdue{background:linear-gradient(105deg,#ffe5e1,#ffc2ba);border-color:#e9a49b;border-left-color:#c94437;color:#8d2319;box-shadow:0 8px 22px #c9443726}
+[data-theme="dark"] .hw-banner{background:linear-gradient(105deg,#4a3d14,#5c4510);border-color:#8a6a1d;border-left-color:#e2a51b;color:#ffe9a6}
+[data-theme="dark"] .hw-banner.overdue{background:linear-gradient(105deg,#4a201c,#5c251f);border-color:#8a4a41;border-left-color:#e06050;color:#ffc9c2}
+.hw-assign-card{padding:20px;margin-bottom:16px}
+.hw-assign-card h2{margin:0 0 4px}
+.hw-assign-grid{display:grid;grid-template-columns:1fr 190px auto;gap:14px;align-items:end}
+.hw-assign-grid label{margin-top:0}
+@media(max-width:760px){.hw-assign-grid{grid-template-columns:1fr}}

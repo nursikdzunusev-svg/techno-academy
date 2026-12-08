@@ -67,6 +67,7 @@
       </header>
 
       <section class="page active" id="page-home">
+        <div id="activeHomework" class="hw-banner hidden"></div>
         <div class="welcome-banner">
           <div class="banner-copy"><p class="overline">ТВОЯ ЦИФРОВАЯ МАСТЕРСКАЯ</p><h1>Создавай. Изучай.<br><span>Изобретай.</span></h1><p>Осваивай мехатронику шаг за шагом — от первых электрических цепей до собственных умных устройств.</p><button class="btn btn-light" data-goto="library">Открыть библиотеку <span>→</span></button></div>
           <div class="banner-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="chip"><span>TECH</span><b>⚙</b><small>LAB / 01</small></div><i class="spark s1">✦</i><i class="spark s2">✧</i></div>
@@ -202,6 +203,25 @@
           <p>Здесь отображается прогресс всех зарегистрированных учеников в реальном времени.</p>
         </div>
         
+        <div class="card project-form hw-assign-card">
+          <h2>Выдать ДЗ</h2>
+          <div class="hw-assign-grid">
+            <div>
+              <label for="hwTitle">Что задано</label>
+              <input id="hwTitle" type="text" placeholder="Например, собрать схему светофора">
+            </div>
+            <div>
+              <label for="hwDeadline">Сдать до</label>
+              <input id="hwDeadline" type="date">
+            </div>
+            <button class="btn btn-primary" type="button" id="assignHwBtn">Выдать</button>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; margin-bottom:16px;">
+          <button class="btn btn-primary" id="exportCsvBtn">Скачать оценки (Excel)</button>
+        </div>
+
         <div class="card" style="padding: 20px; overflow-x: auto;">
           <table class="teacher-table" style="width: 100%; border-collapse: collapse; text-align: left;">
             <thead>
