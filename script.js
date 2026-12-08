@@ -1440,8 +1440,9 @@ document.addEventListener('DOMContentLoaded', () => {
       $("#notifText").value = "";
       alert("Уведомление отправлено всем ученикам.");
     } catch (e) {
-      console.error(e);
-      alert("Не удалось отправить уведомление. Попробуй еще раз.");
+      console.error("Ошибка отправки уведомления:", e);
+      const details = e && (e.code || e.message) ? ` (${e.code || e.message})` : "";
+      alert(`Не удалось отправить уведомление${details}. Проверь права Firestore для коллекции notifications.`);
     } finally {
       if (btn) {
         btn.disabled = false;
@@ -1454,6 +1455,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const list = $("#notifList");
     const badge = $("#notifBadge");
     if (!list) return;
+    if (!currentUser) {
+      if (badge) badge.classList.add("hidden");
+      return;
+    }
     try {
       const notificationsQuery = query(
         collection(db, "notifications"),
@@ -1467,7 +1472,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const empty = document.createElement("div");
         empty.className = "notif-item";
         empty.style.color = "var(--muted)";
-        empty.textContent = "Пока уведомлений нет.";
+        empty.textContent = "Нет новых уведомлений";
         list.appendChild(empty);
         return;
       }
@@ -1490,7 +1495,7 @@ document.addEventListener('DOMContentLoaded', () => {
       });
       if (badge) badge.classList.remove("hidden");
     } catch (e) {
-      console.error(e);
+      console.error("Ошибка загрузки уведомлений:", e);
       list.textContent = "Не удалось загрузить уведомления.";
       if (badge) badge.classList.add("hidden");
     }
@@ -1518,14 +1523,20 @@ document.addEventListener('DOMContentLoaded', () => {
   $('#assignHwBtn').addEventListener('click', assignHomework);
   $('#showAllStudentsBtn').addEventListener('click', () => loadTeacherData(true));
   $('#sendNotifBtn').addEventListener('click', sendClassNotification);
-  $('#notifBtn').addEventListener('click', (e) => {
-    e.stopPropagation();
-    $('#notifDropdown').classList.toggle('hidden');
-  });
+  const notifBtn = $('#notifBtn');
+  if (notifBtn) {
+    notifBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const dropdown = $('#notifDropdown');
+      if (dropdown) dropdown.classList.toggle('hidden');
+    });
+  }
   document.addEventListener('click', (e) => {
     const wrapper = document.querySelector('.notif-wrapper');
-    if (wrapper && !wrapper.contains(e.target)) {
-      $('#notifDropdown').classList.add('hidden');
+    const dropdown = $('#notifDropdown');
+    if (wrapper && dropdown && !wrapper.contains(e.target)) {
+      dropdown.classList.add('hidden');
     }
   });
 });
