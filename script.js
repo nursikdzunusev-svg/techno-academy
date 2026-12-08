@@ -559,6 +559,7 @@ document.addEventListener('DOMContentLoaded', () => {
       initApp();
       updateStats();
       renderRecommendations();
+      loadNotifications();
       if (isNewAccount) showOnboardingQuiz();
     } else {
       currentUser = null;
@@ -1343,6 +1344,15 @@ document.addEventListener('DOMContentLoaded', () => {
         deadline,
         dateCreated: new Date().toISOString()
       });
+      const deadlineDate = new Date(`${deadline}T23:59:59`);
+      const deadlineText = Number.isNaN(deadlineDate.getTime())
+        ? deadline
+        : deadlineDate.toLocaleDateString("ru-RU", { day: "2-digit", month: "2-digit", year: "numeric" });
+      await setDoc(doc(collection(db, "notifications")), {
+        title: "Домашнее задание",
+        text: `${title}. Сдать до ${deadlineText}`,
+        date: new Date()
+      });
       $("#hwTitle").value = "";
       $("#hwDeadline").value = "";
       alert("Домашнее задание выдано.");
@@ -1407,6 +1417,85 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  async function sendClassNotification() {
+    const title = $("#notifTitle").value.trim();
+    const text = $("#notifText").value.trim();
+    if (!title || !text) {
+      alert("Заполни заголовок и текст уведомления.");
+      return;
+    }
+    const btn = $("#sendNotifBtn");
+    const originalText = btn ? btn.textContent : "";
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = "Отправляем...";
+    }
+    try {
+      await setDoc(doc(collection(db, "notifications")), {
+        title,
+        text,
+        date: new Date()
+      });
+      $("#notifTitle").value = "";
+      $("#notifText").value = "";
+      alert("Уведомление отправлено всем ученикам.");
+    } catch (e) {
+      console.error(e);
+      alert("Не удалось отправить уведомление. Попробуй еще раз.");
+    } finally {
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = originalText;
+      }
+    }
+  }
+
+  async function loadNotifications() {
+    const list = $("#notifList");
+    const badge = $("#notifBadge");
+    if (!list) return;
+    try {
+      const notificationsQuery = query(
+        collection(db, "notifications"),
+        orderBy("date", "desc"),
+        limit(5)
+      );
+      const snapshot = await getDocs(notificationsQuery);
+      list.innerHTML = "";
+      if (snapshot.empty) {
+        if (badge) badge.classList.add("hidden");
+        const empty = document.createElement("div");
+        empty.className = "notif-item";
+        empty.style.color = "var(--muted)";
+        empty.textContent = "Пока уведомлений нет.";
+        list.appendChild(empty);
+        return;
+      }
+      snapshot.forEach((notifDoc) => {
+        const notification = notifDoc.data();
+        const item = document.createElement("div");
+        item.className = "notif-item";
+
+        const titleEl = document.createElement("b");
+        titleEl.textContent = notification.title || "Уведомление";
+
+        const textEl = document.createElement("div");
+        textEl.textContent = notification.text || "";
+
+        const dateEl = document.createElement("small");
+        dateEl.textContent = formatLastSeen(notification.date);
+
+        item.append(titleEl, textEl, dateEl);
+        list.appendChild(item);
+      });
+      if (badge) badge.classList.remove("hidden");
+    } catch (e) {
+      console.error(e);
+      list.textContent = "Не удалось загрузить уведомления.";
+      if (badge) badge.classList.add("hidden");
+    }
+  }
+
   function initApp() {
     populateCategoryFilter();
     renderTracks("#homeTracks");
@@ -1428,4 +1517,15 @@ document.addEventListener('DOMContentLoaded', () => {
   $('#exportCsvBtn').addEventListener('click', exportToCSV);
   $('#assignHwBtn').addEventListener('click', assignHomework);
   $('#showAllStudentsBtn').addEventListener('click', () => loadTeacherData(true));
+  $('#sendNotifBtn').addEventListener('click', sendClassNotification);
+  $('#notifBtn').addEventListener('click', (e) => {
+    e.stopPropagation();
+    $('#notifDropdown').classList.toggle('hidden');
+  });
+  document.addEventListener('click', (e) => {
+    const wrapper = document.querySelector('.notif-wrapper');
+    if (wrapper && !wrapper.contains(e.target)) {
+      $('#notifDropdown').classList.add('hidden');
+    }
+  });
 });

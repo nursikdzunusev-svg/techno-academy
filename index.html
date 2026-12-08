@@ -78,6 +78,14 @@
         <div class="profile">
           <!-- Кнопка темы -->
           <button id="themeToggle" class="theme-btn" title="Сменить тему">🌙</button>
+          <div class="notif-wrapper" style="position: relative;">
+            <button id="notifBtn" class="theme-btn" title="Уведомления">🔔</button>
+            <span id="notifBadge" class="notif-badge hidden">!</span>
+            <div id="notifDropdown" class="notif-dropdown hidden">
+              <h4 style="margin-top:0; border-bottom:1px solid var(--line); padding-bottom:10px;">Уведомления</h4>
+              <div id="notifList" style="max-height: 300px; overflow-y: auto; font-size: 12px;"></div>
+            </div>
+          </div>
           
           <div class="avatar" id="avatarLetter">У</div>
           <div class="profile-info"><b id="profileName">Ученик</b><small>Участник</small></div>
@@ -235,6 +243,13 @@
             </div>
             <button class="btn btn-primary" type="button" id="assignHwBtn">Выдать</button>
           </div>
+        </div>
+
+        <div class="card" style="margin-bottom: 20px; background: var(--bg);">
+          <h3>Отправить уведомление классу</h3>
+          <input type="text" id="notifTitle" placeholder="Заголовок (например: Важно!)" style="margin-bottom:10px; width:100%; padding:10px; border-radius:8px; border:1px solid var(--line); background: var(--card-bg); color:var(--ink);">
+          <textarea id="notifText" placeholder="Текст сообщения..." style="margin-bottom:10px; width:100%; padding:10px; border-radius:8px; border:1px solid var(--line); background: var(--card-bg); color:var(--ink);" rows="2"></textarea>
+          <button class="btn btn-primary" id="sendNotifBtn">Отправить всем</button>
         </div>
 
         <div style="display:flex; justify-content:flex-end; margin-bottom:16px;">

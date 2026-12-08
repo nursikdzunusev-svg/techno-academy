@@ -249,3 +249,21 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,Arial,sa
   background: #4a1c1c;
   color: #fff;
 }
+
+/* --- УВЕДОМЛЕНИЯ --- */
+.notif-badge {
+  position: absolute; top: -5px; right: -5px; background: #b64036; color: #fff;
+  border-radius: 50%; width: 18px; height: 18px; font-size: 10px;
+  display: flex; align-items: center; justify-content: center; font-weight: 900;
+  z-index: 2;
+}
+.notif-dropdown {
+  position: absolute; top: 40px; right: 0; width: 300px; max-width: calc(100vw - 40px);
+  background: var(--card-bg);
+  border: 1px solid var(--line); border-radius: 12px; padding: 15px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2); z-index: 100; color: var(--ink);
+}
+.notif-item { padding: 10px 0; border-bottom: 1px solid var(--line); }
+.notif-item:last-child { border-bottom: none; }
+.notif-item b { display: block; color: var(--green); margin-bottom: 4px; }
+.notif-item small { color: var(--muted); display: block; margin-top: 5px; font-size: 10px; }
