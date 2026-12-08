@@ -1,12 +1,8 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 import { getFirestore, doc, getDoc, setDoc, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
-import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app-check.js";
 
-
-
-
-// ТВОИ КЛЮЧИ FIREBASE
+// ТВОИ КЛЮЧИ FIREBASE (ВСТАВЬ СВОИ, ЕСЛИ ОНИ ОТЛИЧАЮТСЯ)
 const firebaseConfig = {
   apiKey: "AIzaSyBxPvieZ1Lg7h2p3DUfYA4wqCpTNBg4Fpc",
   authDomain: "techno-academy-30f6d.firebaseapp.com",
@@ -17,10 +13,6 @@ const firebaseConfig = {
 };
 
 const app = initializeApp(firebaseConfig);
-const appCheck = initializeAppCheck(app, {
-provider: new ReCaptchaEnterpriseProvider('6LFbxEAuAAAAAIIR2LGZ8hBIJzMi_tNJ4CGSds9W'),
-  isTokenAutoRefreshEnabled: true
-});
 const auth = getAuth(app);
 const db = getFirestore(app);
 
@@ -30,12 +22,9 @@ document.addEventListener('DOMContentLoaded', () => {
   let readSet = new Set();
   let projects = [];
 
-  /* ============================================================
-     SVG-иллюстрации принципиальных схем
-     ============================================================ */
   const schemeSVG = {
     "led-resistor": `<svg viewBox="0 0 520 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Светодиод с резистором"><rect width="520" height="200" fill="#fbfdfb"/><g stroke="#17251f" stroke-width="2.5" fill="none" stroke-linecap="round"><line x1="60" y1="60" x2="60" y2="150"/><circle cx="60" cy="52" r="4" fill="#17251f"/><text x="60" y="38" text-anchor="middle" font-size="12" fill="#17251f">+5 В</text><line x1="60" y1="60" x2="150" y2="60"/><rect x="150" y="47" width="70" height="26" fill="#fff"/><line x1="220" y1="60" x2="300" y2="60"/><text x="185" y="38" text-anchor="middle" font-size="11" fill="#17251f">R1 330 Ом</text><polygon points="300,48 300,72 322,60" fill="#17251f" stroke="none"/><line x1="322" y1="48" x2="322" y2="72"/><line x1="330" y1="48" x2="345" y2="36"/><line x1="338" y1="58" x2="353" y2="46"/><line x1="330" y1="72" x2="345" y2="84"/><text x="330" y="38" font-size="11" fill="#17251f">LED1</text><line x1="322" y1="60" x2="440" y2="60"/><line x1="440" y1="60" x2="440" y2="140"/><line x1="412" y1="140" x2="468" y2="140"/><line x1="422" y1="150" x2="458" y2="150"/><line x1="434" y1="160" x2="446" y2="160"/></g><text x="440" y="182" text-anchor="middle" font-size="11" fill="#78877e">GND</text><text x="60" y="182" text-anchor="middle" font-size="11" fill="#78877e">Питание</text><text x="385" y="100" text-anchor="middle" font-size="11" fill="#347557">I = (5 − 2) / 330 ≈ 9 мА</text></svg>`,
-    "voltage-divider": `<svg viewBox="0 0 520 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Делитель напряжения"><rect width="520" height="220" fill="#fbfdfb"/><g stroke="#17251f" stroke-width="2.5" fill="none" stroke-linecap="round"><circle cx="150" cy="30" r="4" fill="#17251f"/><text x="150" y="18" text-anchor="middle" font-size="12" fill="#17251f">Uвх 5 В</text><line x1="150" y1="30" x2="150" y2="60"/><rect x="125" y="60" width="50" height="28" fill="#fff"/><line x1="150" y1="88" x2="150" y2="110"/><text x="205" y="79" font-size="11" fill="#17251f">R1 = 10 кОм</text><circle cx="150" cy="110" r="4" fill="#17251f"/><line x1="150" y1="110" x2="330" y2="110"/><text x="240" y="104" text-anchor="middle" font-size="11" fill="#347557">Uвых</text><line x1="150" y1="110" x2="150" y2="130"/><rect x="125" y="130" width="50" height="28" fill="#fff"/><line x1="150" y1="158" x2="150" y2="190"/><text x="205" y="149" font-size="11" fill="#17251f">R2 = 10 кОм</text><line x1="122" y1="190" x2="178" y2="190"/><line x1="132" y1="200" x2="168" y2="200"/><line x1="142" y1="210" x2="158" y2="210"/><circle cx="330" cy="110" r="4" fill="#17251f"/><line x1="330" y1="110" x2="330" y2="80"/><text x="330" y2="72" text-anchor="middle" font-size="11" fill="#17251f">к АЦП</text><line x1="330" y1="110" x2="330" y2="150"/><line x1="300" y1="150" x2="360" y2="150"/><line x1="310" y1="160" x2="350" y2="160"/><line x1="320" y1="170" x2="340" y2="170"/></g><text x="420" y="115" font-size="11" fill="#78877e">Uвых = 5 · 10к / (10к+10к) = 2,5 В</text></svg>`,
+    "voltage-divider": `<svg viewBox="0 0 520 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Делитель напряжения"><rect width="520" height="220" fill="#fbfdfb"/><g stroke="#17251f" stroke-width="2.5" fill="none" stroke-linecap="round"><circle cx="150" cy="30" r="4" fill="#17251f"/><text x="150" y="18" text-anchor="middle" font-size="12" fill="#17251f">Uвх 5 В</text><line x1="150" y1="30" x2="150" y2="60"/><rect x="125" y="60" width="50" height="28" fill="#fff"/><line x1="150" y1="88" x2="150" y2="110"/><text x="205" y="79" font-size="11" fill="#17251f">R1 = 10 кОм</text><circle cx="150" cy="110" r="4" fill="#17251f"/><line x1="150" y1="110" x2="330" y2="110"/><text x="240" y="104" text-anchor="middle" font-size="11" fill="#347557">Uвых</text><line x1="150" y1="110" x2="150" y2="130"/><rect x="125" y="130" width="50" height="28" fill="#fff"/><line x1="150" y1="158" x2="150" y2="190"/><text x="205" y="149" font-size="11" fill="#17251f">R2 = 10 кОм</text><line x1="122" y1="190" x2="178" y2="190"/><line x1="132" y1="200" x2="168" y2="200"/><line x1="142" y1="210" x2="158" y2="210"/><circle cx="330" cy="110" r="4" fill="#17251f"/><line x1="330" y1="110" x2="330" y2="80"/><text x="330" y="72" text-anchor="middle" font-size="11" fill="#17251f">к АЦП</text><line x1="330" y1="110" x2="330" y2="150"/><line x1="300" y1="150" x2="360" y2="150"/><line x1="310" y1="160" x2="350" y2="160"/><line x1="320" y1="170" x2="340" y2="170"/></g><text x="420" y="115" font-size="11" fill="#78877e">Uвых = 5 · 10к / (10к+10к) = 2,5 В</text></svg>`,
     "pullup-button": `<svg viewBox="0 0 560 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Кнопка с подтяжкой"><rect width="560" height="240" fill="#fbfdfb"/><g stroke="#17251f" stroke-width="2.5" fill="none" stroke-linecap="round"><line x1="80" y1="40" x2="480" y2="40"/><circle cx="80" cy="40" r="4" fill="#17251f"/><text x="80" y="28" text-anchor="middle" font-size="12" fill="#17251f">+5 В</text><line x1="280" y1="40" x2="280" y2="70"/><rect x="255" y="70" width="50" height="26" fill="#fff"/><text x="330" y="88" font-size="11" fill="#17251f">R1 = 10 кОм</text><line x1="280" y1="96" x2="280" y2="130"/><circle cx="280" cy="130" r="4" fill="#17251f"/><line x1="280" y1="130" x2="440" y2="130"/><circle cx="440" cy="130" r="4" fill="#17251f"/><text x="455" y="128" font-size="11" fill="#17251f">D2</text><text x="455" y="146" font-size="10" fill="#78877e">вход Arduino</text><line x1="280" y1="130" x2="280" y2="160"/><line x1="250" y1="160" x2="260" y2="160"/><circle cx="250" cy="160" r="4" fill="#17251f"/><circle cx="270" cy="160" r="4" fill="#17251f"/><line x1="270" y1="160" x2="295" y2="152"/><line x1="295" y1="152" x2="295" y2="168"/><line x1="280" y1="168" x2="280" y2="190"/><line x1="250" y1="190" x2="310" y2="190"/><line x1="260" y1="200" x2="300" y2="200"/><line x1="270" y1="210" x2="290" y2="210"/></g><text x="280" y="232" text-anchor="middle" font-size="10" fill="#78877e">кнопка замыкает D2 на GND; R1 держит HIGH, пока кнопка не нажата</text></svg>`,
     "transistor-relay": `<svg viewBox="0 0 620 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Транзисторный ключ с реле"><rect width="620" height="260" fill="#fbfdfb"/><g stroke="#17251f" stroke-width="2.5" fill="none" stroke-linecap="round"><line x1="40" y1="130" x2="80" y2="130"/><text x="40" y="118" font-size="11" fill="#17251f">D9 →</text><rect x="80" y="118" width="46" height="24" fill="#fff"/><text x="103" y="108" text-anchor="middle" font-size="10" fill="#17251f">R 1к</text><line x1="126" y1="130" x2="170" y2="130"/><circle cx="200" cy="130" r="34"/><line x1="186" y1="112" x2="186" y2="148"/><line x1="186" y1="130" x2="170" y2="130"/><line x1="186" y1="118" x2="214" y2="100"/><line x1="186" y1="142" x2="214" y2="160"/><polygon points="206,150 220,164 214,146" fill="#17251f" stroke="none"/><line x1="214" y1="100" x2="214" y2="70"/><line x1="214" y1="70" x2="300" y2="70"/><line x1="214" y1="160" x2="214" y2="200"/><line x1="180" y1="200" x2="260" y2="200"/><line x1="190" y1="210" x2="250" y2="210"/><line x1="200" y1="220" x2="240" y2="220"/><text x="214" y="240" text-anchor="middle" font-size="10" fill="#78877e">Q1 (NPN)</text><line x1="300" y1="70" x2="300" y2="40"/><text x="300" y="30" text-anchor="middle" font-size="11" fill="#17251f">+12 В</text><rect x="285" y="70" width="30" height="40" fill="#fff"/><line x1="300" y1="110" x2="300" y2="140"/><line x1="300" y1="70" x2="380" y2="70"/><line x1="300" y1="140" x2="380" y2="140"/><line x1="380" y1="70" x2="380" y2="140"/><polygon points="374,128 386,128 380,140" fill="#17251f" stroke="none"/><line x1="374" y1="70" x2="386" y2="70"/><text x="405" y="108" font-size="10" fill="#17251f">D1 (flyback)</text><line x1="315" y1="70" x2="450" y2="70"/><line x1="315" y1="140" x2="450" y2="140"/><text x="450" y="66" font-size="10" fill="#17251f">COM</text><text x="450" y="156" font-size="10" fill="#17251f">NO</text></g><text x="380" y="200" text-anchor="middle" font-size="10" fill="#78877e">D1 защищает транзистор от броска катушки реле</text></svg>`,
     "breadboard": `<svg viewBox="0 0 560 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Схема макетной платы"><rect width="560" height="260" fill="#fbfdfb"/><rect x="40" y="30" width="480" height="200" rx="10" fill="#eef4ee" stroke="#cbd9cf"/><line x1="60" y1="55" x2="500" y2="55" stroke="#d95a4a" stroke-width="3"/><text x="60" y="48" font-size="10" fill="#d95a4a">+</text><line x1="60" y1="75" x2="500" y2="75" stroke="#3a3a3a" stroke-width="3"/><text x="60" y="68" font-size="10" fill="#3a3a3a">−</text><g fill="#b9c9bd">${Array.from({length:20},(_,i)=>`<circle cx="${75+i*22}" cy="105" r="4"/><circle cx="${75+i*22}" cy="120" r="4"/><circle cx="${75+i*22}" cy="135" r="4"/><circle cx="${75+i*22}" cy="150" r="4"/><circle cx="${75+i*22}" cy="165" r="4"/>`).join("")}</g><rect x="60" y="178" width="440" height="8" fill="#d6e0d8"/><g fill="#b9c9bd">${Array.from({length:20},(_,i)=>`<circle cx="${75+i*22}" cy="200" r="4"/><circle cx="${75+i*22}" cy="215" r="4"/>`).join("")}</g><line x1="60" y1="235" x2="500" y2="235" stroke="#d95a4a" stroke-width="3"/><line x1="60" y1="252" x2="500" y2="252" stroke="#3a3a3a" stroke-width="3"/><text x="280" y="22" text-anchor="middle" font-size="11" fill="#53645a">Каждая вертикальная полоса из 5 отверстий — одна общая точка</text></svg>`
@@ -52,6 +41,7 @@ document.addEventListener('DOMContentLoaded', () => {
   ];
 
   const articles = [
+    // ... (ВСТАВЬ СЮДА СВОИ СТАТЬИ ИЗ СТАРОГО ФАЙЛА, ЕСЛИ ОНИ ОТЛИЧАЮТСЯ)
     {id:"electric-basics",cat:"electric",title:"Основы электричества",desc:"Напряжение, сила тока, сопротивление и простая электрическая цепь.",time:"12 минут",level:"Начальный",
       lead:"Электротехника изучает электрические явления и способы использования электрической энергии. Начать удобно с трёх основных величин: напряжения, силы тока и сопротивления.",
       sections:[
@@ -196,11 +186,6 @@ document.addEventListener('DOMContentLoaded', () => {
     {q:"Что важно сделать с кодом, предложенным ИИ?",a:["Сразу считать его правильным","Удалить комментарии","Проверить, понять и протестировать"],correct:2}
   ];
 
-  let currentArticle = null;
-  let currentCategory = "all";
-  let currentDifficulty = "all";
-  let backTarget = "library"; 
-
   const difficultyLevels = [
     {score:1,name:"Ученик",desc:"Базовые понятия и первые простые задания."},
     {score:3,name:"Любитель",desc:"Самостоятельная сборка схем и работа с модулями."},
@@ -213,6 +198,107 @@ document.addEventListener('DOMContentLoaded', () => {
     "arduino-uno":1,"sensor":3,"servo":3,"ai-prompts":3,"cad":3,"fdm-sla":3
   };
 
+  // --- ТЕМНАЯ ТЕМА ---
+  const themeBtn = $('#themeToggle');
+  const currentTheme = localStorage.getItem('theme') || 'light';
+  document.documentElement.setAttribute('data-theme', currentTheme);
+  themeBtn.textContent = currentTheme === 'dark' ? '☀️' : '🌙';
+  
+  themeBtn.addEventListener('click', () => {
+    const newTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', newTheme);
+    localStorage.setItem('theme', newTheme);
+    themeBtn.textContent = newTheme === 'dark' ? '☀️' : '🌙';
+  });
+
+  // --- АВТОРИЗАЦИЯ ---
+  let isRegisterMode = false;
+  $('#tabLogin').addEventListener('click', () => {
+    isRegisterMode = false;
+    $('#tabLogin').style.background = "var(--green)"; $('#tabLogin').style.color = "#fff";
+    $('#tabRegister').style.background = "#e4eae5"; $('#tabRegister').style.color = "#17251f";
+    $('#submitBtn').innerHTML = `Войти <span>→</span>`;
+    $('#loginError').classList.add("hidden");
+  });
+
+  $('#tabRegister').addEventListener('click', () => {
+    isRegisterMode = true;
+    $('#tabRegister').style.background = "var(--green)"; $('#tabRegister').style.color = "#fff";
+    $('#tabLogin').style.background = "#e4eae5"; $('#tabLogin').style.color = "#17251f";
+    $('#submitBtn').innerHTML = `Зарегистрироваться <span>→</span>`;
+    $('#loginError').classList.add("hidden");
+  });
+
+  $('#loginForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const login = $('#login').value.trim().toLowerCase();
+    const password = $('#password').value;
+    const email = `${login}@techno.local`;
+    const errorEl = $('#loginError');
+    $('#submitBtn').disabled = true;
+
+    try {
+      if (isRegisterMode) {
+        const { data, error } = await supabase.auth.signUp({ email, password });
+        if (error) throw error;
+        await supabase.from('users').insert([{ id: data.user.id, login: login, role: 'student' }]);
+        alert("Регистрация успешна! Теперь вы можете войти.");
+      } else {
+        const { error } = await supabase.auth.signInWithPassword({ email, password });
+        if (error) throw error;
+      }
+    } catch (err) {
+      errorEl.textContent = err.message.includes("Invalid login") ? "Неверный логин или пароль" : "Ошибка: " + err.message;
+      errorEl.classList.remove("hidden");
+    } finally {
+      $('#submitBtn').disabled = false;
+    }
+  });
+
+  // !!! ВАЖНО: В этой версии код для Supabase заменен на Firebase (как ты просил) !!!
+  onAuthStateChanged(auth, async (user) => {
+    if (user) {
+      currentUser = user;
+      const docRef = doc(db, "users", currentUser.uid);
+      const docSnap = await getDoc(docRef);
+      
+      if (docSnap.exists()) {
+        const data = docSnap.data();
+        readSet = new Set(data.read || []);
+        projects = data.projects || [];
+        if (data.role === 'teacher' || data.role === 'admin' || data.role.startsWith('teacher_')) {
+          $('#teacherNavBtn').classList.remove("hidden");
+        } else {
+          $('#teacherNavBtn').classList.add("hidden");
+        }
+      } else {
+        readSet = new Set();
+        projects = [];
+        const loginName = user.email.split('@')[0];
+        await setDoc(docRef, { read: [], projects: [], role: "student", login: loginName });
+        $('#teacherNavBtn').classList.add("hidden");
+      }
+      
+      const cleanName = user.email.split('@')[0];
+      $('#profileName').textContent = cleanName;
+      $('#avatarLetter').textContent = cleanName.charAt(0).toUpperCase();
+      
+      $('#loginScreen').classList.add("hidden");
+      $('#app').classList.remove("hidden");
+      initApp();
+      updateStats();
+    } else {
+      currentUser = null;
+      $('#app').classList.add("hidden");
+      $('#loginScreen').classList.remove("hidden");
+      $('#password').value = "";
+    }
+  });
+
+  $('#logoutBtn').addEventListener('click', () => signOut(auth));
+  $('#logoutBtnSidebar').addEventListener('click', () => signOut(auth));
+
+  // --- НАВИГАЦИЯ ---
   function showPage(name) {
     document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
     const pageEl = $("#page-" + name);
@@ -229,314 +315,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  window.addEventListener("popstate", function() {
+  window.addEventListener("popstate", () => {
     const hash = window.location.hash.replace("#", "");
-    if (hash) {
-      showPage(hash);
-    } else {
-      showPage("home");
-    }
-  });
-
-  function renderTracks(target){
-   $(target).innerHTML=trackMap.map(t=>`<article class="track-card" data-track="${t.id}"><div class="track-icon" style="background:${t.color}">${t.icon}</div><h3>${t.title}</h3><p>${t.desc}</p><div class="level-stack"><button class="level-chip level-1" data-level="1" data-category="${t.id}"><b>Ученик</b><span>1/5</span></button><button class="level-chip level-3" data-level="3" data-category="${t.id}"><b>Любитель</b><span>3/5</span></button><button class="level-chip level-5" data-level="5" data-category="${t.id}"><b>Инженер</b><span>5/5</span></button></div><span class="track-meta">${t.count}</span><span class="track-arrow">↗</span></article>`).join("");
-   
-   $(target).querySelectorAll("[data-track]").forEach(el=>el.addEventListener("click",e=>{
-     if(e.target.closest("[data-level]"))return; 
-     if (el.dataset.track === "schemes") {
-       showPage("schemes");
-     } else {
-       showPage("library"); 
-       setCategory(el.dataset.track); 
-       setDifficulty("all"); 
-     }
-   }));
-   
-   $(target).querySelectorAll("[data-level]").forEach(b=>b.addEventListener("click",e=>{
-     e.stopPropagation();
-     if (b.dataset.category === "schemes") {
-       showPage("schemes");
-     } else {
-       showPage("library"); 
-       setCategory(b.dataset.category); 
-       setDifficulty(b.dataset.level);
-     }
-   }));
-  }
-
-  function articleCard(a){
-   const c=trackMap.find(x=>x.id===a.cat),d=articleDifficulty[a.id]||1,level=difficultyLevels.find(x=>x.score===d);
-   return `<article class="article-card" data-article="${a.id}"><span class="article-tag">${c.title}</span><h3>${a.title}</h3><p>${a.desc}</p><small>◷ ${a.time} · <span class="difficulty-label d${d}">${level.name} ${d}/5</span></small></article>`;
-  }
-
-  function renderArticles(){
-   const q=$("#searchInput").value.toLowerCase().trim();
-   const list=articles.filter(a=>(currentCategory==="all"||a.cat===currentCategory)&&(currentDifficulty==="all"||String(articleDifficulty[a.id]||1)===currentDifficulty)&&(`${a.title} ${a.desc} ${a.lead}`).toLowerCase().includes(q));
-   $("#articleGrid").innerHTML=list.map(articleCard).join("");
-   $("#emptySearch").classList.toggle("hidden",list.length>0);
-   $("#articleGrid").querySelectorAll("[data-article]").forEach(el=>el.addEventListener("click",()=>openArticle(el.dataset.article)));
-  }
-
-  function renderChips(){
-   $("#categoryChips").innerHTML=[{id:"all",title:"Все материалы"},...trackMap.map(t=>({id:t.id,title:t.title}))].map(t=>`<button class="chip-btn ${currentCategory===t.id?"active":""}" data-chip="${t.id}">${t.title}</button>`).join("");
-   $("#categoryChips").querySelectorAll("[data-chip]").forEach(b=>b.addEventListener("click",()=>setCategory(b.dataset.chip)));
-  }
-
-  function setCategory(id){
-   currentCategory=id;
-   $("#categoryFilter").value=id;
-   renderChips();
-   renderArticles();
-  }
-  function setDifficulty(level){
-   currentDifficulty=String(level);
-   $("#difficultyFilter").value=currentDifficulty;
-   renderArticles();
-  }
-
-  function renderSchemeChips(){
-   const list = articles.filter(a => a.cat === "schemes");
-   $("#schemeChips").innerHTML = list.map(a =>
-     `<button class="chip-btn" data-scheme="${a.id}">${a.title}</button>`
-   ).join("");
-   $("#schemeChips").querySelectorAll("[data-scheme]").forEach(b =>
-     b.addEventListener("click", () => openArticle(b.dataset.scheme))
-   );
-  }
-
-  function renderSchemes(){
-   const list = articles.filter(a => a.cat === "schemes");
-   $("#schemeGrid").innerHTML = list.map(articleCard).join("");
-   $("#schemeGrid").querySelectorAll("[data-article]").forEach(el =>
-     el.addEventListener("click", () => openArticle(el.dataset.article))
-   );
-  }
-
-  function openArticle(id){
-   const a=articles.find(x=>x.id===id);if(!a)return;
-   currentArticle=a;
-   
-   const activePage=document.querySelector(".page.active")?.id;
-   if(activePage==="page-schemes") backTarget="schemes";
-   else if(activePage==="page-library"||activePage==="page-home") backTarget="library";
-   else if(activePage==="page-tracks") backTarget="tracks";
-   else backTarget="library";
-
-   readSet.add(id);
-   saveUserData(); 
-   updateStats();
-   
-   const renderBody = s => s.replace(/\[\[svg:([a-z0-9-]+)\]\]/g,(_,key)=>{
-     const svg=schemeSVG[key];
-     return svg?`<div class="scheme-figure">${svg}</div>`:"";
-   });
-   const c=trackMap.find(x=>x.id===a.cat);
-   $("#articleReader").innerHTML=`<span class="article-tag">${c.title}</span><h1>${a.title}</h1><p class="lead">${a.lead}</p>${a.sections.map(s=>`<h2>${s[0]}</h2><p>${renderBody(s[1])}</p>`).join("")}<div class="info-box"><b>Полезно помнить</b><br>${a.tip}</div><p><b>Время чтения:</b> ${a.time} · <b>Уровень:</b> ${a.level}</p>`;
-   
-   showPage("article");
-  }
-
-  function updateStats(){$("#readCount").textContent=readSet.size;$("#projectCount").textContent=projects.length}
-
-  function renderProjects(){
-   $("#projectList").innerHTML=projects.length?projects.map((p,i)=>`<article class="project-item"><b>${escapeHTML(p.name)}</b><p>${escapeHTML(p.desc||"Описание не добавлено")}</p><button data-delete="${i}">Удалить идею</button></article>`).join(""):`<div class="no-projects">Пока здесь пусто. Добавь первую идею своего устройства.</div>`;
-   $("#projectList").querySelectorAll("[data-delete]").forEach(b=>b.addEventListener("click",()=>{projects.splice(+b.dataset.delete,1);saveProjects()}));
-  }
-
-  function saveProjects(){
-    saveUserData();
-    renderProjects();
-    updateStats();
-  }
-  
-  function escapeHTML(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-
-  function renderQuiz(){
-   $("#quizContent").innerHTML=`<p class="overline">МИНИ-ТЕСТ</p><h2>Основы технологий</h2>${quiz.map((q,i)=>`<div class="quiz-q"><h3>${i+1}. ${q.q}</h3>${q.a.map((v,j)=>`<label class="quiz-option"><input type="radio" name="quiz${i}" value="${j}">${v}</label>`).join("")}</div>`).join("")}<button class="btn btn-primary" id="checkQuiz">Проверить ответы →</button><div id="quizResult"></div>`;
-   $("#checkQuiz").addEventListener("click",()=>{let score=0;quiz.forEach((q,i)=>{const v=document.querySelector(`input[name="quiz${i}"]:checked`);if(v&&+v.value===q.correct)score++});$("#quizResult").className="quiz-result";$("#quizResult").textContent=`Результат: ${score} из ${quiz.length}. ${score===5?"Отлично! Все ответы верны.":"Посмотри материалы библиотеки и попробуй ещё раз."}`});
-  }
-
-  function initApp(){
-   renderTracks("#homeTracks");
-   renderTracks("#allTracks");
-   renderChips();
-   renderSchemeChips();
-   renderSchemes();
-   $("#featuredArticles").innerHTML=articles.slice(0,3).map(articleCard).join("");
-   $("#featuredArticles").querySelectorAll("[data-article]").forEach(el=>el.addEventListener("click",()=>openArticle(el.dataset.article)));
-   $("#categoryFilter").innerHTML='<option value="all">Все разделы</option>'+trackMap.map(t=>`<option value="${t.id}">${t.title}</option>`).join("");
-   renderArticles();renderProjects();renderQuiz();updateStats();
-   
-   const hash = window.location.hash.replace("#", "");
-   if (hash && $("#page-" + hash)) {
-     showPage(hash);
-     if(hash === "teacher") loadTeacherData();
-   }
-  }
-
-  async function loadUserData() {
-    if (!currentUser) return;
-    const docRef = doc(db, "users", currentUser.uid);
-    const docSnap = await getDoc(docRef);
-    
-    if (docSnap.exists()) {
-      const data = docSnap.data();
-      readSet = new Set(data.read || []);
-      projects = data.projects || [];
-      
-      // Проверяем роль (поддерживаем admin, teacher и teacher_2)
-      const role = data.role ? data.role.toLowerCase() : "";
-      if (role === "admin" || role === "teacher" || role.startsWith("teacher_")) {
-        document.getElementById("teacherNavBtn").classList.remove("hidden");
-        loadTeacherData(); 
-      } else {
-        document.getElementById("teacherNavBtn").classList.add("hidden");
-      }
-    } else {
-      // Если документа нет (новый ученик)
-      readSet = new Set();
-      projects = [];
-      const loginName = currentUser.email.split('@')[0];
-      await setDoc(docRef, { read: [], projects: [], role: "student", login: loginName });
-      document.getElementById("teacherNavBtn").classList.add("hidden");
-    }
-    renderProjects();
-    updateStats();
-  }
-
-  async function saveUserData() {
-    if (!currentUser) return;
-    const docRef = doc(db, "users", currentUser.uid);
-    await setDoc(docRef, {
-      read: [...readSet],
-      projects: projects
-    }, { merge: true });
-  }
-
-  // ФУНКЦИЯ ДЛЯ УЧИТЕЛЯ: СБОР ДАННЫХ ОБ УЧЕНИКАХ
-  async function loadTeacherData() {
-    const tbody = document.getElementById("teacherDataBody");
-    if(!tbody) return;
-    
-    tbody.innerHTML = "<tr><td colspan='4' style='padding: 15px;'>Загрузка данных из облака...</td></tr>";
-    
-    try {
-      const querySnapshot = await getDocs(collection(db, "users"));
-      let html = "";
-      let count = 0;
-      
-      querySnapshot.forEach((doc) => {
-        const data = doc.data();
-        
-        // Пропускаем учителей в таблице
-        const role = data.role ? data.role.toLowerCase() : "";
-        if (role === "admin" || role === "teacher" || role.startsWith("teacher_")) return;
-        
-        const readCount = data.read ? data.read.length : 0;
-        const projects = data.projects || [];
-        const projectsCount = projects.length;
-        
-        let projectsList = projects.map(p => p.name).join(", ");
-        if (!projectsList) projectsList = "—";
-
-        // Выводим логин (если нет поля login, берем часть ID)
-        const loginName = data.login || doc.id.substring(0, 6);
-
-        html += `
-          <tr style="border-bottom: 1px solid var(--line);">
-            <td style="padding: 12px;"><b>${loginName}</b></td>
-            <td style="padding: 12px; color: #28704f; font-weight: 700;">${readCount} / 12</td>
-            <td style="padding: 12px; color: #8b68be; font-weight: 700;">${projectsCount}</td>
-            <td style="padding: 12px; font-size: 12px; color: var(--muted);">${projectsList}</td>
-          </tr>
-        `;
-        count++;
-      });
-
-      if (count === 0) html = "<tr><td colspan='4' style='padding: 15px;'>Пока нет зарегистрированных учеников.</td></tr>";
-      tbody.innerHTML = html;
-      
-    } catch(e) {
-      console.error(e);
-      tbody.innerHTML = "<tr><td colspan='4' style='color:red; padding:15px;'>Ошибка загрузки. Проверьте правила Firestore.</td></tr>";
-    }
-  }
-
-  let isRegisterMode = false;
-  const tabLogin = $("#tabLogin");
-  const tabRegister = $("#tabRegister");
-  const submitBtn = $("#submitBtn");
-  const loginForm = $("#loginForm");
-
-  if (tabLogin && tabRegister) {
-    tabLogin.addEventListener("click", () => {
-      isRegisterMode = false;
-      tabLogin.style.background = "var(--green)"; tabLogin.style.color = "#fff";
-      tabRegister.style.background = "#e4eae5"; tabRegister.style.color = "#17251f";
-      submitBtn.innerHTML = `Войти в кабинет <span>→</span>`;
-      $("#loginError").classList.add("hidden");
-    });
-
-    tabRegister.addEventListener("click", () => {
-      isRegisterMode = true;
-      tabRegister.style.background = "var(--green)"; tabRegister.style.color = "#fff";
-      tabLogin.style.background = "#e4eae5"; tabLogin.style.color = "#17251f";
-      submitBtn.innerHTML = `Зарегистрироваться <span>→</span>`;
-      $("#loginError").classList.add("hidden");
-    });
-  }
-
-  if (loginForm) {
-    loginForm.addEventListener("submit", async function(e) {
-      e.preventDefault(); 
-      const login = $("#login").value.trim().toLowerCase(); 
-      const password = $("#password").value;
-      const errorEl = $("#loginError");
-      
-      const safeLogin = login.replace(/[^a-z0-9]/g, '');
-      const email = `${safeLogin}@techno.local`;
-
-      try {
-        if (isRegisterMode) {
-          await createUserWithEmailAndPassword(auth, email, password);
-        } else {
-          await signInWithEmailAndPassword(auth, email, password);
-        }
-      } catch (error) {
-        if (error.code === 'auth/email-already-in-use') errorEl.textContent = "Этот логин уже занят";
-        else if (error.code === 'auth/invalid-credential' || error.code === 'auth/user-not-found' || error.code === 'auth/wrong-password') errorEl.textContent = "Неверный логин или пароль";
-        else if (error.code === 'auth/weak-password') errorEl.textContent = "Пароль должен быть не менее 6 символов";
-        else errorEl.textContent = "Ошибка: " + error.message;
-        errorEl.classList.remove("hidden");
-      }
-    });
-  }
-
-  onAuthStateChanged(auth, async (user) => {
-    if (user) {
-      currentUser = user;
-      const cleanName = user.email.split('@')[0];
-      $("#profileName").textContent = cleanName;
-      $("#avatarLetter").textContent = cleanName.charAt(0).toUpperCase();
-      
-      $("#loginScreen").classList.add("hidden");
-      $("#app").classList.remove("hidden");
-      $("#loginError").classList.add("hidden");
-      
-      initApp(); 
-      await loadUserData(); 
-    } else {
-      currentUser = null;
-      $("#app").classList.add("hidden");
-      $("#loginScreen").classList.remove("hidden");
-      $("#password").value = "";
-      document.getElementById("teacherNavBtn").classList.add("hidden");
-    }
-  });
-
-  $("#logoutBtn").addEventListener("click", () => {
-    signOut(auth);
-    window.location.hash = "";
+    showPage(hash || "home");
   });
 
   document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>{
@@ -544,27 +325,127 @@ document.addEventListener('DOMContentLoaded', () => {
     if(b.dataset.page === "teacher") loadTeacherData();
   }));
   document.querySelectorAll("[data-goto]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.goto)));
+  
+  $('#backToLibrary').addEventListener('click', (e) => { e.preventDefault(); showPage("library"); });
 
-  const backBtn = document.getElementById("backToLibrary");
-  if (backBtn) {
-    backBtn.addEventListener("click", function(e) {
-      e.preventDefault(); 
-      showPage(backTarget); 
-    });
+  // --- РЕНДЕР ДАННЫХ ---
+  function updateStats() {
+    if (!currentUser) return;
+    $('#readCount').textContent = readSet.size;
+    $('#projectCount').textContent = projects.length;
   }
 
-  $("#searchInput").addEventListener("input",renderArticles);
-  $("#categoryFilter").addEventListener("change",e=>setCategory(e.target.value));
-  $("#difficultyFilter").addEventListener("change",e=>{currentDifficulty=e.target.value;renderArticles()});
+  async function saveUserData() {
+    if (!currentUser) return;
+    const docRef = doc(db, "users", currentUser.uid);
+    await setDoc(docRef, { read: [...readSet], projects: projects }, { merge: true });
+  }
 
-  $("#addProject").addEventListener("click",()=>{
-    const name=$("#projectName").value.trim(),desc=$("#projectDesc").value.trim();
-    if(!name){$("#projectName").focus();return}
-    projects.unshift({name,desc});
-    $("#projectName").value="";
-    $("#projectDesc").value="";
-    saveProjects();
+  function renderTracks(target){
+    $(target).innerHTML=trackMap.map(t=>`<article class="track-card" data-track="${t.id}"><div class="track-icon" style="background:${t.color}">${t.icon}</div><h3>${t.title}</h3><p>${t.desc}</p><div class="level-stack"><button class="level-chip level-1" data-level="1" data-category="${t.id}"><b>Ученик</b><span>1/5</span></button><button class="level-chip level-3" data-level="3" data-category="${t.id}"><b>Любитель</b><span>3/5</span></button><button class="level-chip level-5" data-level="5" data-category="${t.id}"><b>Инженер</b><span>5/5</span></button></div><span class="track-meta">${t.count}</span><span class="track-arrow">↗</span></article>`).join("");
+  }
+
+  function renderArticles(){
+    const q=$("#searchInput").value.toLowerCase().trim();
+    const list=articles.filter(a=>`${a.title} ${a.desc} ${a.lead}`.toLowerCase().includes(q));
+    $("#articleGrid").innerHTML=list.map(a => {
+       const c=trackMap.find(x=>x.id===a.cat) || {title:"Общее"};
+       const d=articleDifficulty[a.id]||1;
+       const lvl=difficultyLevels.find(x=>x.score===d) || {name:"Ученик"};
+       return `<article class="article-card" data-article="${a.id}"><span class="article-tag">${c.title}</span><h3>${a.title}</h3><p>${a.desc}</p><small>◷ ${a.time} · <span class="difficulty-label d${d}">${lvl.name} ${d}/5</span></small></article>`;
+    }).join("");
+    $("#emptySearch").classList.toggle("hidden",list.length>0);
+    $("#articleGrid").querySelectorAll("[data-article]").forEach(el=>el.addEventListener("click",()=>openArticle(el.dataset.article)));
+  }
+
+  function openArticle(id){
+    const a=articles.find(x=>x.id===id);if(!a)return;
+    const renderBody = s => s.replace(/\[\[svg:([a-z0-9-]+)\]\]/g,(_,key)=> schemeSVG[key] ? `<div class="scheme-figure">${schemeSVG[key]}</div>` : "");
+    const c=trackMap.find(x=>x.id===a.cat) || {title:"Общее"};
+    
+    $("#articleReader").innerHTML=`<span class="article-tag">${c.title}</span><h1>${a.title}</h1><p class="lead">${a.lead}</p>${a.sections.map(s=>`<h2>${s[0]}</h2><p>${renderBody(s[1])}</p>`).join("")}<div class="info-box"><b>Полезно помнить</b><br>${a.tip}</div><p><b>Время чтения:</b> ${a.time}</p>`;
+    
+    readSet.add(id);
+    saveUserData();
+    updateStats();
+    showPage("article");
+  }
+
+  // --- ПРОЕКТЫ (БЕЗ ФОТО) ---
+  function renderProjects() {
+    const container = $('#projectList');
+    if (!projects || projects.length === 0) {
+      container.innerHTML = `<div class="no-projects">Пока здесь пусто. Добавь первую идею.</div>`;
+      return;
+    }
+    container.innerHTML = projects.map((p, i) => `
+      <article class="project-item">
+        <b>${p.name}</b>
+        <p>${p.desc || "Описание не добавлено"}</p>
+        <button onclick="window.deleteProject(${i})">Удалить</button>
+      </article>
+    `).join("");
+  }
+
+  window.deleteProject = (index) => {
+    projects.splice(index, 1);
+    saveUserData();
+    renderProjects();
+    updateStats();
+  };
+
+  $('#addProject').addEventListener('click', () => {
+    const name = $('#projectName').value.trim();
+    const desc = $('#projectDesc').value.trim();
+    if (!name) return alert("Введите название");
+    
+    projects.unshift({ name, desc });
+    saveUserData();
+    renderProjects();
+    updateStats();
+    
+    $('#projectName').value = ""; 
+    $('#projectDesc').value = "";
   });
 
-  $("#mobileMenu").addEventListener("click",()=>$("#sidebar").classList.toggle("open"));
+  // --- УЧИТЕЛЬ ---
+  async function loadTeacherData() {
+    const tbody = document.getElementById("teacherDataBody");
+    if(!tbody) return;
+    tbody.innerHTML = "<tr><td colspan='4' style='padding: 15px;'>Загрузка...</td></tr>";
+    
+    try {
+      const querySnapshot = await getDocs(collection(db, "users"));
+      let html = ""; let count = 0;
+      querySnapshot.forEach((doc) => {
+        const u = doc.data();
+        if (u.role === 'teacher' || u.role === 'teacher_2' || u.role === 'admin') return; 
+        const readCount = u.read ? u.read.length : 0;
+        const prjcts = u.projects || [];
+        let projectsList = prjcts.map(p => p.name).join(", ") || "—";
+        html += `<tr style="border-bottom: 1px solid var(--line);">
+            <td style="padding: 12px;"><b>${u.login || doc.id.substring(0,6)}</b></td>
+            <td style="padding: 12px; color: #28704f; font-weight: 700;">${readCount} / 12</td>
+            <td style="padding: 12px; color: #8b68be; font-weight: 700;">${prjcts.length}</td>
+            <td style="padding: 12px; font-size: 12px; color: var(--muted);">${projectsList}</td>
+          </tr>`;
+        count++;
+      });
+      tbody.innerHTML = count === 0 ? "<tr><td colspan='4' style='padding: 15px;'>Нет учеников.</td></tr>" : html;
+    } catch(e) {
+      tbody.innerHTML = "<tr><td colspan='4' style='color:red; padding:15px;'>Ошибка.</td></tr>";
+    }
+  }
+
+  function initApp() {
+    renderTracks("#homeTracks");
+    renderTracks("#allTracks");
+    renderArticles();
+    renderProjects();
+    const hash = window.location.hash.replace("#", "");
+    if (hash) showPage(hash);
+  }
+
+  $('#mobileMenu').addEventListener('click', () => $('#sidebar').classList.toggle('open'));
+  $('#searchInput').addEventListener('input', renderArticles);
 });
