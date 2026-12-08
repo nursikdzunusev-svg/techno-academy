@@ -40,6 +40,7 @@
       <div class="side-label">ОБУЧЕНИЕ</div>
       <nav class="nav">
         <button class="nav-link active" data-page="home"><span class="nav-icon">⌂</span>Главная</button>
+        <button class="nav-link" data-page="profile"><span class="nav-icon">◉</span>Личный кабинет</button>
         <button class="nav-link" data-page="library"><span class="nav-icon">▤</span>Библиотека</button>
         <button class="nav-link" data-page="tracks"><span class="nav-icon">▦</span>Направления</button>
         <button class="nav-link" data-page="projects"><span class="nav-icon">◇</span>Мои проекты</button>
@@ -85,9 +86,60 @@
         <div class="article-grid" id="featuredArticles"></div>
       </section>
 
+      <section class="page" id="page-profile">
+        <div class="page-intro">
+          <p class="overline">ЛИЧНЫЙ КАБИНЕТ</p>
+          <h1>Мой профиль</h1>
+          <p>Данные аккаунта, аватар и достижения. Здесь собрано всё, что связано с твоим обучением.</p>
+        </div>
+        <div class="profile-layout">
+          <div class="profile-card card">
+            <div class="avatar-uploader">
+              <div class="avatar-xl" id="avatarXL">У</div>
+              <label class="avatar-change" for="avatarInput">Изменить аватар</label>
+              <input type="file" id="avatarInput" accept="image/*" hidden>
+              <small class="avatar-hint">JPG или PNG, до 5 МБ</small>
+            </div>
+            <div class="profile-details">
+              <div class="detail-row"><span>Логин</span><b id="profileLogin">—</b></div>
+              <div class="detail-row"><span>Роль</span><b id="profileRole">Ученик</b></div>
+              <div class="detail-row"><span>Эл. почта</span><b id="profileEmail">—</b></div>
+              <div class="detail-row"><span>Пароль</span><b id="profilePassword">••••••••</b></div>
+              <div class="detail-row"><span>В академии с</span><b id="profileSince">—</b></div>
+            </div>
+            <div class="profile-mini-stats">
+              <div><strong id="profileRead">0</strong><small>прочитано</small></div>
+              <div><strong id="profileProjects">0</strong><small>проектов</small></div>
+              <div><strong id="profileQuiz">0/5</strong><small>лучший тест</small></div>
+            </div>
+            <div class="profile-level" id="profileLevel">Твой уровень: Ученик (1/5)</div>
+
+            <button class="btn password-toggle" type="button" id="togglePasswordForm">Изменить пароль</button>
+            <form class="password-form hidden" id="passwordForm">
+              <label for="currentPassword">Текущий пароль</label>
+              <input id="currentPassword" type="password" autocomplete="current-password" placeholder="Введите текущий пароль" required>
+              <label for="newPassword">Новый пароль</label>
+              <input id="newPassword" type="password" autocomplete="new-password" placeholder="Минимум 6 символов" minlength="6" required>
+              <label for="confirmPassword">Повторите новый пароль</label>
+              <input id="confirmPassword" type="password" autocomplete="new-password" placeholder="Ещё раз новый пароль" minlength="6" required>
+              <p id="passwordMsg" class="form-msg hidden"></p>
+              <button class="btn btn-primary full" type="submit">Сохранить пароль</button>
+            </form>
+          </div>
+
+          <div class="badges-panel card">
+            <div class="section-head no-top">
+              <div><p class="overline">ДОСТИЖЕНИЯ</p><h2>Бейджи</h2></div>
+              <span class="subtle" id="badgeProgress">0 из 0</span>
+            </div>
+            <div class="badge-grid" id="badgeGrid"></div>
+          </div>
+        </div>
+      </section>
+
       <section class="page" id="page-library">
         <div class="page-intro"><p class="overline">ЗНАНИЯ ПОД РУКОЙ</p><h1>Учебная библиотека</h1><p>Понятные объяснения, основы компонентов и практические советы для начинающих.</p></div>
-        <div class="library-tools"><div class="search-wrap"><span>⌕</span><input id="searchInput" placeholder="Найти тему, плату или модуль..."></div><select id="categoryFilter" aria-label="Фильтр по разделу"><option value="all">Все разделы</option></select><select id="difficultyFilter" aria-label="Фильтр по уровню"><option value="all">Любой уровень</option><option value="1">Ученик · 1/5</option><option value="3">Любитель · 3/5</option><option value="5">Инженер · 5/5</option></select></div>
+        <div class="library-tools"><div class="search-wrap"><span>⌕</span><input id="searchInput" placeholder="Найти тему, плату или модуль..."></div><select id="categoryFilter" aria-label="Фильтр по разделу"><option value="all">Все разделы</option></select><select id="difficultyFilter" aria-label="Фильтр по уровню"><option value="all">Любой уровень</option><option value="1">Ученик 1/5</option><option value="3">Любитель 3/5</option><option value="5">Инженер 5/5</option></select></div>
         <div class="category-chips" id="categoryChips"></div>
         <div class="article-grid" id="articleGrid"></div>
         <p id="emptySearch" class="empty hidden">По этому запросу ничего не найдено. Попробуй изменить поиск.</p>
@@ -102,6 +154,15 @@
       <section class="page" id="page-tracks">
         <div class="page-intro"><p class="overline">ОТ ОСНОВ К ПРАКТИКЕ</p><h1>Учебные направления</h1><p>Выбери область, которая тебе интересна. В каждом разделе собраны теория, инструменты и идеи для практики.</p></div>
         <div class="track-grid" id="allTracks"></div>
+      </section>
+
+      <section class="page" id="page-topic-list">
+        <div class="page-intro">
+          <p class="overline">МАТЕРИАЛЫ НАПРАВЛЕНИЯ</p>
+          <h1 id="topicTitle">Направление</h1>
+          <p id="topicDesc">Выбери тему для изучения.</p>
+        </div>
+        <div class="article-grid" id="topicArticlesGrid"></div>
       </section>
 
       <section class="page" id="page-projects">
@@ -121,10 +182,16 @@
             <div id="projectList" class="project-list"></div>
           </div>
         </div>
+
+        <div class="section-head">
+          <div><p class="overline">ПОДОБРАНО ДЛЯ ТЕБЯ</p><h2>Рекомендуем вам</h2></div>
+          <span class="subtle" id="recommendationLevel">Проекты для твоего уровня</span>
+        </div>
+        <div class="recommendation-grid" id="recommendationGrid"></div>
       </section>
 
       <section class="page" id="page-quiz">
-        <div class="page-intro"><p class="overline">ПОВТОРЕНИЕ И ПРАКТИКА</p><h1>Проверка знаний</h1><p>Ответь на вопросы по базовым темам электроники и мехатроники.</p></div>
+        <div class="page-intro"><p class="overline">ПОВТОРЕНИЕ И ПРАКТИКА</p><h1>Проверка знаний</h1><p>Большой тест по всем направлениям — от простых вопросов уровня ученика до сложных задач инженера. По результату определим твой уровень.</p></div>
         <div class="quiz-card card" id="quizContent"></div>
       </section>
 
@@ -139,10 +206,10 @@
           <table class="teacher-table" style="width: 100%; border-collapse: collapse; text-align: left;">
             <thead>
               <tr style="border-bottom: 2px solid var(--line);">
-                <th style="padding: 12px;">Ученик (логин)</th>
-                <th style="padding: 12px;">Прочитано статей</th>
-                <th style="padding: 12px;">Проектов</th>
-                <th style="padding: 12px;">Список проектов</th>
+                <th style="padding: 12px;">Ученик</th>
+                <th style="padding: 12px;">Последний вход</th>
+                <th style="padding: 12px;">Прогресс</th>
+                <th style="padding: 12px;">Прочитанные статьи</th>
               </tr>
             </thead>
             <tbody id="teacherDataBody">
@@ -162,6 +229,20 @@
       <footer class="footer">ТехноАкадемия <span>•</span> Учебная платформа по мехатронике</footer>
     </main>
   </div>
+  <div id="onboardingModal" class="onboarding-modal hidden" role="dialog" aria-modal="true" aria-labelledby="onboardingTitle">
+    <div class="onboarding-card">
+      <p class="overline">ОПРЕДЕЛЕНИЕ УРОВНЯ</p>
+      <h2 id="onboardingTitle">Тест по мехатронике</h2>
+      <p class="onboarding-sub">Ответь на 5 вопросов — мы подберём подходящий уровень обучения.</p>
+      <div class="onboarding-progress">
+        <span id="onboardingStep">Вопрос 1 из 5</span>
+        <div class="onboarding-bar"><i id="onboardingBar"></i></div>
+      </div>
+      <div id="onboardingQuestion"></div>
+      <div id="onboardingResult" class="hidden"></div>
+    </div>
+  </div>
+
   <script type="module" src="script.js"></script>
 </body>
 </html>
